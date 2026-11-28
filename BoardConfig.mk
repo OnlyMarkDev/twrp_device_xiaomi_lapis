@@ -4,6 +4,7 @@ DEVICE_PATH := device/xiaomi/lapis
 ALLOW_MISSING_DEPENDENCIES := true
 
 # A/B & Vendor Boot
+BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT := true
 AB_OTA_UPDATER := true
 AB_OTA_PARTITIONS += boot init_boot vendor_boot dtbo vbmeta vbmeta_system vbmeta_vendor system system_ext vendor product mi_ext vendor_dlkm odm_dlkm system_dlkm
 BOARD_VENDOR_BOOTIMAGE_PARTITION_SIZE := 67108864
