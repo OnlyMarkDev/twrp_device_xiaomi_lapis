@@ -23,7 +23,7 @@ jobs:
         run: |
           mkdir -p ~/twrp && cd ~/twrp
           M_URL=$(printf 'https://%s/%s/%s' 'github.com' 'minimal-manifest-twrp' 'platform_manifest_twrp_aosp.git')
-          repo init --depth=1 -u "$M_URL" -b twrp-14
+          repo init --depth=1 -u "$M_URL" -b twrp-12.1
           repo sync -c --no-clone-bundle --no-tags -j$(nproc --all) || repo sync -c --no-clone-bundle --no-tags -j2
 
       - name: Clone Device Tree
@@ -36,12 +36,7 @@ jobs:
           cd ~/twrp
           export ALLOW_MISSING_DEPENDENCIES=true
           source build/envsetup.sh
-          REL=$(find build/ -maxdepth 4 -type f \( -name "*.textproto" -o -name "*.scl" \) 2>/dev/null | xargs -r -n1 basename | sed -E 's/\.(textproto|scl)//' | grep -E '^(ap2a|ap1a|up1a|uq1a|bp1a|trunk_staging|root)$' | head -n 1)
-          if [ -z "$REL" ]; then
-            REL="ap2a"
-          fi
-          echo "Lunching: omni_lapis-${REL}-eng"
-          lunch "omni_lapis-${REL}-eng"  lunch "omni_lapis-ap1a-eng"  lunch "omni_lapis-up1a-eng" || lunch "omni_lapis-trunk_staging-eng"
+          lunch omni_lapis-eng
           mka vendorbootimage
 
       - name: Upload Compiled Image
