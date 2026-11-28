@@ -34,16 +34,16 @@ jobs:
       - name: Compile vendor_boot.img
         run: |
           cd ~/twrp
-          sed -n '880,905p' build/make/core/board_config.mk
           export ALLOW_MISSING_DEPENDENCIES=true
           source build/envsetup.sh
           lunch twrp_lapis-eng
-          mka vendorbootimage
-          ls -lh ~/twrp/out/target/product/lapis/
+          mka vendorbootimage recoveryimage bootimage
+          mkdir -p "$GITHUB_WORKSPACE/output"
+          find ~/twrp/out/target/product/ -maxdepth 2 -name "*.img" -exec cp {} "$GITHUB_WORKSPACE/output/" \;
+          ls -lh "$GITHUB_WORKSPACE/output/"
 
- 
       - name: Upload Compiled Image
         uses: actions/upload-artifact@v4
         with:
           name: TWRP-lapis-images
-          path: ~/twrp/out/target/product/lapis/*.img
+          path: output/*.img
