@@ -26,3 +26,5 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     PRIVATE_BUILD_DESC="hal_lapis_mt6878_global-user 14 UP1A.231005.007 OS3.0.309.0.WPPMIXM release-keys"
 
 BUILD_FINGERPRINT := alps/hal_lapis_mt6878_global/lapis:16/BP2A.250605.031.A3/OS3.0.309.0.WPPMIXM:user/release-keys
+
+PRODUCT_BUILD_VENDOR_BOOT_IMAGE := true
