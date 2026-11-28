@@ -32,13 +32,13 @@ jobs:
           git clone "$D_URL" ~/twrp/device/xiaomi/lapis
 
       - name: Compile vendor_boot.img
-     run: |
-       cd ~/twrp
-       export ALLOW_MISSING_DEPENDENCIES=true
-       source build/envsetup.sh
-       lunch twrp_lapis-eng
-       mka vendorbootimage
-
+        run: |
+          cd ~/twrp
+          export ALLOW_MISSING_DEPENDENCIES=true
+          source build/envsetup.sh
+          lunch twrp_lapis-eng
+          mka vendorbootimage
+ 
       - name: Upload Compiled Image
         uses: actions/upload-artifact@v4
         with:
