@@ -9,6 +9,5 @@ PRODUCT_MAKEFILES := \
     $(LOCAL_DIR)/omni_lapis.mk
 
 COMMON_LUNCH_CHOICES := \
-    omni_lapis-user \
-    omni_lapis-userdebug \
-    omni_lapis-eng
+    omni_lapis-eng \
+    omni_lapis-userdebug
