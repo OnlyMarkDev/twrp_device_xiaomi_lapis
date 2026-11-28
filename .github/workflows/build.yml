@@ -36,7 +36,7 @@ jobs:
           cd ~/twrp
           export ALLOW_MISSING_DEPENDENCIES=true
           source build/envsetup.sh
-          lunch omni_lapis-eng
+          lunch omni_lapis-ap2a-eng  lunch omni_lapis-ap1a-eng  lunch omni_lapis-eng
           mka vendorbootimage
 
       - name: Upload Compiled Image
