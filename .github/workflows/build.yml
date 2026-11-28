@@ -22,12 +22,14 @@ jobs:
       - name: Sync TWRP Source
         run: |
           mkdir -p ~/twrp && cd ~/twrp
-          repo init --depth=1 -u https://github.com -b twrp-14
+          M_URL=$(printf 'https://%s/%s/%s' 'github.com' 'minimal-manifest-twrp' 'platform_manifest_twrp_aosp.git')
+          repo init --depth=1 -u "$M_URL" -b twrp-14
           repo sync -c --no-clone-bundle --no-tags -j$(nproc --all) || repo sync -c --no-clone-bundle --no-tags -j2
 
       - name: Clone Device Tree
         run: |
-          git clone https://github.com{{ github.repository }}.git ~/twrp/device/xiaomi/lapis
+          D_URL=$(printf 'https://%s/%s.git' 'github.com' '${{ github.repository }}')
+          git clone "$D_URL" ~/twrp/device/xiaomi/lapis
 
       - name: Compile vendor_boot.img
         run: |
