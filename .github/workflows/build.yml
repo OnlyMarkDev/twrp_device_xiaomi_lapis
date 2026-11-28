@@ -40,7 +40,7 @@ jobs:
           mka vendorbootimage
  
       - name: Upload Compiled Image
-        uses: actions/upload-artifact@v4
-        with:
-          name: TWRP-lapis-vendor_boot
-          path: ~/twrp/out/target/product/lapis/vendor_boot.img
+     uses: actions/upload-artifact@v4
+     with:
+       name: TWRP-lapis-images
+       path: ~/twrp/out/target/product/lapis/*.img
