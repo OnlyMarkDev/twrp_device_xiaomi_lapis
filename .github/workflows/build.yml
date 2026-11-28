@@ -36,7 +36,14 @@ jobs:
           cd ~/twrp
           export ALLOW_MISSING_DEPENDENCIES=true
           source build/envsetup.sh
-          lunch omni_lapis-ap2a-eng  lunch omni_lapis-ap1a-eng  lunch omni_lapis-eng
+          REL=$(ls build/release/release_configs/*.textproto 2>/dev/null | xargs -n1 basename | sed 's/\.textproto//' | grep -E 'ap2a|ap1a|up1a|trunk_staging' | head -n 1)
+          if [ -n "$REL" ]; then
+            TARGET="omni_lapis-${REL}-eng"
+          else
+            TARGET="omni_lapis-eng"
+          fi
+          echo "Lunching: $TARGET"
+          lunch "$TARGET"
           mka vendorbootimage
 
       - name: Upload Compiled Image
