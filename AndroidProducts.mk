@@ -6,8 +6,8 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/omni_lapis.mk
+    $(LOCAL_DIR)/twrp_lapis.mk
 
 COMMON_LUNCH_CHOICES := \
-    omni_lapis-eng \
-    omni_lapis-userdebug
+    twrp_lapis-eng \
+    twrp_lapis-userdebug
