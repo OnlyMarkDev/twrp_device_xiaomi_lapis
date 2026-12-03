@@ -33,14 +33,18 @@ jobs:
 
       - name: Compile vendor_boot.img
         run: |
+          set -e
           cd ~/twrp
           export ALLOW_MISSING_DEPENDENCIES=true
           source build/envsetup.sh
           lunch twrp_lapis-eng
-          mka vendorbootimage recoveryimage bootimage
+          mka vendorbootimage
           mkdir -p "$GITHUB_WORKSPACE/output"
-          find ~/twrp/out/target/product/ -maxdepth 2 -name "*.img" -exec cp {} "$GITHUB_WORKSPACE/output/" \;
-          ls -lh "$GITHUB_WORKSPACE/output/"
+          cp out/target/product/lapis/vendor_boot.img "$GITHUB_WORKSPACE/output/"
+          ls -l "$GITHUB_WORKSPACE/output/"
+          SIZE=$(stat -c %s "$GITHUB_WORKSPACE/output/vendor_boot.img")
+          echo "vendor_boot.img: $SIZE bytes (partition limit 67108864)"
+          [ "$SIZE" -le 67108864 ] || { echo "Image exceeds partition size"; exit 1; }
 
       - name: Upload Compiled Image
         uses: actions/upload-artifact@v4
